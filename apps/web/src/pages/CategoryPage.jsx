@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link, Navigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet';
 import Seo, { SITE_URL } from '@/components/Seo';
 import { ArrowRight, PackageSearch } from 'lucide-react';
@@ -7,7 +7,9 @@ import Reveal from '@/components/Reveal';
 import PageHero from '@/components/PageHero';
 import CtaBand from '@/components/CtaBand';
 import { CATEGORIES, PRODUCTS, categoryName } from '@/data/site';
+import { categoryMetaDescription } from '@/data/description';
 import { ogCategory } from '@/data/og';
+import NotFoundPage from '@/pages/NotFoundPage';
 
 const modelSortKey = (id) => {
 	const [num, ...rest] = id.split('-');
@@ -26,14 +28,12 @@ export default function CategoryPage({ categorySlug }) {
 	const category = CATEGORIES.find((c) => c.slug === categorySlug);
 
 	if (!category) {
-		return <Navigate to="/products" replace />;
+		return <NotFoundPage />;
 	}
 
 	const products = PRODUCTS.filter((p) => p.category === category.slug).sort(sortByModel);
 	const title = category.seoTitle || `${category.name} Manufacturer | HYGOAL`;
-	const description =
-		category.seoDescription ||
-		`Browse HYGOAL ${category.name.toLowerCase()} products manufactured in Ningbo, China. Stock sizes and OEM / ODM support with 48-hour quotation.`;
+	const description = categoryMetaDescription(category);
 	const canonical = `${SITE_URL}/${category.slug}/`;
 	const heroTitle = category.heroTitle || category.name;
 	const heroDescription = category.heroDescription || category.blurb;

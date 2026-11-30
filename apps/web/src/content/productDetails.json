@@ -1163,7 +1163,7 @@
       },
       "notes": {
         "left": [
-          "Base: steel, stainless steel ",
+          "Base: steel, stainless steel",
           "Stem: zinc plated steel or stainless steel",
           "Optional rubber pad for anti-vibration"
         ],
@@ -1757,7 +1757,7 @@
       },
       "notes": {
         "left": [
-          "Base: steel, stainless steel ",
+          "Base: steel, stainless steel",
           "Stem: zinc plated steel or stainless steel",
           "Optional rubber pad for anti-vibration"
         ],
@@ -2015,7 +2015,7 @@
       },
       "notes": {
         "left": [
-          "Base: steel, stainless steel ",
+          "Base: steel, stainless steel",
           "Stem: zinc plated steel or stainless steel",
           "Optional rubber pad for anti-vibration"
         ],
@@ -2077,7 +2077,7 @@
       },
       "notes": {
         "left": [
-          "Base: steel, stainless steel ",
+          "Base: steel, stainless steel",
           "Stem: zinc plated steel or stainless steel",
           "Optional rubber pad for anti-vibration"
         ],
@@ -2143,7 +2143,7 @@
       },
       "notes": {
         "left": [
-          "Base: steel, stainless steel ",
+          "Base: steel, stainless steel",
           "Stem: zinc plated steel or stainless steel",
           "Optional rubber pad for anti-vibration"
         ],
@@ -3116,15 +3116,15 @@
       },
       "notes": {
         "left": [
-          "Knob:High resilience PA,Matte finish",
-          "Threaded body: black oxided steel or stainless steel",
-          "Plunger: zblack oxided steel or stainless steel ",
+          "Knob: High resilience PA, Matte finish",
+          "Threaded body: black oxide steel or stainless steel",
+          "Plunger: black oxide steel or stainless steel",
           "Applications: indexing plungers are used where positioning operations are required"
         ],
         "right": [
           "72XX-A: without rest positions",
           "72XX-B: with rest positions",
-          "72XX-ST: made by zblack oxided",
+          "72XX-ST: made by black oxide",
           "XX-SS: made by stainless steel 304",
           "72XX-L: with lock nut"
         ]
@@ -3293,10 +3293,10 @@
       },
       "notes": {
         "left": [
-          "Knob: High resilience PA,Matte finish",
+          "Knob: High resilience PA, Matte finish",
           "Threaded body: zinc plated steel or stainless steel 304",
           "Plunger: Stainless steel 304",
-          "Applications:Mini index plunger 7300 series are specially designed for srewing in thin-walled items"
+          "Applications: Mini index plunger 7300 series are specially designed for screwing in thin-walled items"
         ],
         "right": [
           "73XX-A: without rest positions",
@@ -3510,9 +3510,9 @@
       },
       "notes": {
         "left": [
-          "Knob: High resilience PA,Matte finish",
+          "Knob: High resilience PA, Matte finish",
           "Flange body: die-cast zinc alloy plated steel",
-          "Plunger: Black oxided steel with hardened end",
+          "Plunger: Black oxide steel with hardened end",
           "Applications: 8700 series with fixing plate has two holes for countersunk head screws"
         ],
         "right": [
@@ -3638,15 +3638,15 @@
       },
       "notes": {
         "left": [
-          "Knob: High resilience PA,Matte finish",
-          "Threaded body: black oxided steel,zinc plated steel or stainless steel 304",
-          "Plunger: black oxided steel,zinc plated steel or stainless steel 304",
+          "Knob: High resilience PA, Matte finish",
+          "Threaded body: black oxide steel, zinc plated steel or stainless steel 304",
+          "Plunger: black oxide steel, zinc plated steel or stainless steel 304",
           "Applications: indexing plungers are used where positioning operations are required"
         ],
         "right": [
           "88XX-A: without rest positions",
           "88XX-B: with rest positions",
-          "88XX-ST: made by zinc plated stee or black oxided steel",
+          "88XX-ST: made by zinc plated steel or black oxide steel",
           "88XX-SS: made by stainless steel 304"
         ]
       }
@@ -4065,7 +4065,7 @@
       },
       "notes": {
         "left": [
-          "Knob: High resilience PA,Matte finish ",
+          "Knob: High resilience PA, Matte finish",
           "Barrel: zinc plated steel or plain steel",
           "Plunger: zinc plated steel or stainless steel 304",
           "Applications: 9000 series are designed to be welded into place for strength"
@@ -4080,7 +4080,7 @@
     },
     {
       "id": "9200",
-      "summary": "Indexing Plunger with T-Handle 9200\nWithout rest postion",
+      "summary": "Indexing Plunger with T-Handle 9200\nWithout rest position",
       "gallery": [
         "/images/169568974954593c98df25c230311da17b3e231a19549.png",
         "/images/drawing-t.jpg"
@@ -4295,7 +4295,7 @@
       },
       "notes": {
         "left": [
-          "Knob: High resilience PA,Matte finish",
+          "Knob: High resilience PA, Matte finish",
           "Threaded body: zinc plated steel or stainless steel 304",
           "Plunger: zinc plated steel or stainless steel 304",
           "Applications: indexing plungers are used where positioning operations are required"
@@ -4501,15 +4501,15 @@
       },
       "notes": {
         "left": [
-          "Knob: High resilience PA,Matte finish",
+          "Knob: High resilience PA, Matte finish",
           "Threaded body: zinc plated steel or stainless steel 304",
           "Plunger: zinc plated steel or stainless steel 304",
-          "Applications: the housing is weldable to the place for stength"
+          "Applications: the housing is weldable to the place for strength"
         ],
         "right": [
           "93XX-A: without rest positions",
           "93XX-B: with rest positions",
-          "93-ST: made by zinc plated steel",
+          "93XX-ST: made by zinc plated steel",
           "93XX-SS: made by stainless steel 304"
         ]
       }
@@ -4731,7 +4731,7 @@
       },
       "notes": {
         "left": [
-          "Knob: High resilience PA,Matte finish ",
+          "Knob: High resilience PA, Matte finish",
           "Housing body: zinc plated steel or stainless steel 304",
           "Plunger: zinc plated steel or stainless steel 304",
           "Applications: 9000 series are designed to be welded into place for strength"
@@ -4937,7 +4937,7 @@
       },
       "notes": {
         "left": [
-          "Knob: High resilience PA,Matte finish ",
+          "Knob: High resilience PA, Matte finish",
           "Housing body: zinc plated steel or stainless steel 304",
           "Plunger: zinc plated steel or stainless steel 304",
           "Applications: indexing plungers 9000 series are designed to be welded into place for strength"
@@ -5840,7 +5840,7 @@
           "Knob: Stainless steel 304 or 316",
           "Threaded body: Stainless steel 304 or 316",
           "Plunger: Stainless steel 304 or 316",
-          "Applications: iThe 7600 all-stainless steel product series is designed for use in environments with high corrosion resistance requirements"
+          "Applications: The 7600 all-stainless steel product series is designed for use in environments with high corrosion resistance requirements"
         ],
         "right": [
           "XX-A: without rest positions",
@@ -6684,14 +6684,14 @@
       "notes": {
         "left": [
           "Knob: threaded end for users to attach their own grip",
-          "Threaded body: zinc plated steel, black oxided steel or stainless steel 304",
-          "Plunger: zinc plated steel, black oxided steel or stainless steel 304",
-          "Applications:7500 indexing plungers are used in where you want to use your own grips"
+          "Threaded body: zinc plated steel, black oxide steel or stainless steel 304",
+          "Plunger: zinc plated steel, black oxide steel or stainless steel 304",
+          "Applications: 7500 indexing plungers are used where you want to use your own grips"
         ],
         "right": [
           "XX-A: without rest positions",
           "XX-B: with rest positions",
-          "XX-ST: made by zinc plated steel or black oxided steel",
+          "XX-ST: made by zinc plated steel or black oxide steel",
           "XX-SS: made by stainless steel 304",
           "XX-P: with locking patch"
         ]
@@ -6940,15 +6940,15 @@
       },
       "notes": {
         "left": [
-          "Knob: High resilience PA,Matte finish",
-          "Threaded body: zinc plated steel, black oxided steel or stainless steel 304",
-          "Plunger: zinc plated steel, black oxided steel or stainless steel 304",
+          "Knob: High resilience PA, Matte finish",
+          "Threaded body: zinc plated steel, black oxide steel or stainless steel 304",
+          "Plunger: zinc plated steel, black oxide steel or stainless steel 304",
           "Applications: indexing plungers are used where positioning operations are required"
         ],
         "right": [
           "XX-A: without rest positions",
           "XX-B: with rest positions",
-          "XX-ST: made by zinc plated steel or black oxided steel",
+          "XX-ST: made by zinc plated steel or black oxide steel",
           "XX-SS: made by stainless steel 304",
           "XX-P: with locking patch"
         ]
@@ -6956,7 +6956,7 @@
     },
     {
       "id": "7500-ss",
-      "summary": "Index Plunger 7500-SS\nStainless steel · With theaded end",
+      "summary": "Index Plunger 7500-SS\nStainless steel · With threaded end",
       "gallery": [
         "/images/16980410304612734a5fe5e3c0da56a10f72152183516.jpg",
         "/images/1698041050015aebe501277c5d21c3705e841e329eec4.jpg"
@@ -7418,14 +7418,14 @@
       "notes": {
         "left": [
           "Knob: threaded end for users to attach their own grip",
-          "Threaded body: zinc plated steel, black oxided steel or stainless steel 304",
-          "Plunger: zinc plated steel, black oxided steel or stainless steel 304",
-          "Applications: 7500 indexing plungers are used in where you want to use your own grips"
+          "Threaded body: zinc plated steel, black oxide steel or stainless steel 304",
+          "Plunger: zinc plated steel, black oxide steel or stainless steel 304",
+          "Applications: 7500 indexing plungers are used where you want to use your own grips"
         ],
         "right": [
           "XX-A: without rest positions",
           "XX-B: with rest positions",
-          "XX-ST:made by zinc plated steel or black oxided steel",
+          "XX-ST: made by zinc plated steel or black oxide steel",
           "XX-SS: made by stainless steel 304",
           "XX-P: with locking patch"
         ]
@@ -7674,15 +7674,15 @@
       },
       "notes": {
         "left": [
-          "Knob: High resilience PA,Matte finish",
-          "Threaded body: zinc plated steel,black oxided steel or stainless steel 304",
-          "Plunger: zinc plated steel,black oxided steel or stainless steel 304",
+          "Knob: High resilience PA, Matte finish",
+          "Threaded body: zinc plated steel, black oxide steel or stainless steel 304",
+          "Plunger: zinc plated steel, black oxide steel or stainless steel 304",
           "Applications: indexing plungers are used where positioning operations are required"
         ],
         "right": [
           "XX-A: without rest positions",
           "XX-B: with rest positions",
-          "XX-ST: made by zinc plated steel or black  oxided steel",
+          "XX-ST: made by zinc plated steel or black oxide steel",
           "XX-SS: made by stainless steel 304",
           "XX-P: with locking patch"
         ]

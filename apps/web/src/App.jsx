@@ -1,5 +1,5 @@
 import React, { Suspense, lazy, useEffect } from 'react';
-import { Route, Routes, BrowserRouter as Router, Navigate } from 'react-router-dom';
+import { Route, Routes, BrowserRouter as Router } from 'react-router-dom';
 import ScrollToTop from './components/ScrollToTop';
 import Header from './components/Header';
 import Footer from './components/Footer';
@@ -17,6 +17,7 @@ const ProductDetailPage = lazy(() => import('./pages/ProductDetailPage'));
 const CategoryPage = lazy(() => import('./pages/CategoryPage'));
 const ContactPage = lazy(() => import('./pages/ContactPage'));
 const CatalogPage = lazy(() => import('./pages/CatalogPage'));
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 
 /**
  * Fade out and drop the inline first-paint shell from index.html.
@@ -101,7 +102,7 @@ function App() {
 							))}
 							<Route path="/catalogue" element={<CatalogPage />} />
 							<Route path="/contact" element={<ContactPage />} />
-							<Route path="*" element={<Navigate to="/" replace />} />
+							<Route path="*" element={<NotFoundPage />} />
 						</Routes>
 					</Suspense>
 				</main>

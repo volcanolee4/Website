@@ -16,6 +16,13 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { OG_STATIC, ogCategory, ogProduct, OG_WIDTH, OG_HEIGHT } from '../apps/web/src/data/og.js';
+import {
+	categoryMetaDescription,
+	cleanText,
+	productMetaDescription,
+	summaryExtra,
+} from '../apps/web/src/data/description.js';
+import { NOT_FOUND_CARDS, NOT_FOUND_COPY } from '../apps/web/src/data/notFound.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const distDir = join(root, 'dist', 'apps', 'web');
@@ -63,75 +70,12 @@ const categoryNames = new Map(categories.map((c) => [c.slug, c.name]));
 const DEFAULT_DESC =
 	'HYGOAL manufactures indexing plungers, leveling feet, cam levers and custom CNC parts in Ningbo, China — factory-direct, exported to 40+ countries.';
 
-/** Pads appended only when the description is still under MIN chars. */
-const DESC_PADS = [
-	'Factory-direct from HYGOAL in Ningbo, China; quotation within 48 hours.',
-	'HYGOAL, Ningbo, China.',
-];
-const DESC_MIN = 120;
-const DESC_MAX = 160;
-
 function escapeHtml(s) {
 	return String(s)
 		.replaceAll('&', '&amp;')
 		.replaceAll('<', '&lt;')
 		.replaceAll('>', '&gt;')
 		.replaceAll('"', '&quot;');
-}
-
-const cleanText = (s) => String(s || '').replace(/\s+/g, ' ').trim();
-
-/**
- * Join whole sentences while they fit within DESC_MAX — never cut mid-sentence
- * (no trailing "…"). Sentence may be dropped; pads keep us above DESC_MIN.
- */
-function truncateSentence(text) {
-	const cut = text
-		.slice(0, DESC_MAX)
-		.replace(/\s+\S*$/, '')
-		.replace(/[.,;:·—-]$/, '')
-		.trimEnd();
-	return `${cut}.`;
-}
-
-function fitDescription(parts) {
-	const list = parts.map(cleanText).filter(Boolean);
-	let out = '';
-	for (const s of list) {
-		const candidate = out ? `${out} ${s}` : s;
-		if (candidate.length <= DESC_MAX) out = candidate;
-	}
-	// A single over-long source sentence must be trimmed, not dropped.
-	if (!out && list.length) out = truncateSentence(list[0]);
-	for (const pad of DESC_PADS) {
-		if (out.length >= DESC_MIN) break;
-		const candidate = `${out} ${pad}`;
-		if (candidate.length <= DESC_MAX) out = candidate;
-	}
-	if (out.length > DESC_MAX) out = truncateSentence(out);
-	return out;
-}
-
-/** Summary lines after the first (the first line repeats the product name). */
-function summaryExtra(detail, spec) {
-	const extra = (detail?.summary || '')
-		.split('\n')
-		.slice(1)
-		.map((line) => cleanText(line))
-		.filter(Boolean)
-		.join(' ');
-	// Some records repeat the spec line verbatim — do not print it twice.
-	if (extra && cleanText(spec) && extra.toLowerCase() === cleanText(spec).toLowerCase()) return '';
-	return extra;
-}
-
-function productMetaDescription(product) {
-	const detail = detailsById.get(product.id);
-	const extra = summaryExtra(detail, product.spec);
-	return fitDescription([
-		`${product.name} — ${product.spec || 'Precision machine component'}.`,
-		extra ? `${extra}.` : '',
-	]);
 }
 
 function absoluteImage(pathOrUrl) {
@@ -235,10 +179,7 @@ const routes = [
 	},
 	...categories.map((c) => {
 		const catProducts = products.filter((p) => p.category === c.slug);
-		const description = fitDescription([
-			c.seoDescription ||
-				`Browse HYGOAL ${c.name.toLowerCase()} products manufactured in Ningbo, China.`,
-		]);
+		const description = categoryMetaDescription(c);
 		const h1 = c.heroTitle || c.name;
 		const list = catProducts
 			.map(
@@ -265,7 +206,7 @@ const routes = [
 		};
 	}),
 	...products.map((p) => {
-		const description = productMetaDescription(p);
+		const description = productMetaDescription(p, detailsById.get(p.id));
 		const detail = detailsById.get(p.id);
 		const extra = summaryExtra(detail, p.spec);
 		const categoryName = categoryNames.get(p.category) || p.category;
@@ -459,3 +400,35 @@ for (const route of routes) {
 }
 
 console.log(`✓ Prerendered ${written} routes under ${distDir}`);
+
+/*
+ * Static 404: inject the product-family cards from the same list the React
+ * NotFoundPage renders, so the GitHub-Pages 404 and the in-app 404 stay
+ * identical. public/404.html ships a <!--404-cards--> placeholder instead of
+ * hand-written cards for exactly this reason.
+ */
+const notFoundPath = join(distDir, '404.html');
+if (existsSync(notFoundPath)) {
+	const cardById = new Map(categories.map((c) => [c.slug, c]));
+	const cards = NOT_FOUND_CARDS.map(({ slug, title }) => {
+		const category = cardById.get(slug);
+		if (!category) {
+			console.warn(`[404] unknown category slug in NOT_FOUND_CARDS: ${slug}`);
+			return '';
+		}
+		return `      <a class="card" href="/${escapeHtml(category.slug)}/">
+        <div>
+          <span class="name">${escapeHtml(title)}</span>
+          <p>${escapeHtml(category.blurb || '')}</p>
+        </div>
+        <span class="more">${escapeHtml(NOT_FOUND_COPY.cardCta)} <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+      </a>`;
+	}).join('\n');
+
+	const html = readFileSync(notFoundPath, 'utf8');
+	if (!html.includes('<!--404-cards-->')) {
+		console.warn('[404] card placeholder already filled or missing — skipped');
+	} else {
+		writeFileSync(notFoundPath, html.replace('<!--404-cards-->', cards));
+	}
+}

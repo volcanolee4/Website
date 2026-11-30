@@ -1,32 +1,314 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <title>HYGOAL | Precision Machine Components Manufacturer</title>
-  <script type="text/javascript">
-    // SPA 路由重定向 (GitHub Pages 不支持 history fallback)
-    // 将 /products/xxx 这种直接访问的路径，
-    // 转为 /?p=/products/xxx，由 index.html 里的脚本还原。
-    (function () {
-      var l = window.location;
-      var base = '';
-      var path = l.pathname;
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Page not found (404) | HYGOAL</title>
+<meta name="description" content="This page does not exist. Browse HYGOAL indexing plungers, leveling feet, cam levers and customized CNC components instead." />
+<meta name="robots" content="noindex, follow" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<style>
+/* GitHub Pages serves this file with a 404 status for any unknown path.
+   Self-contained on purpose: no JS, no bundle, absolute asset paths only
+   (the page can be requested from any directory depth).
+   Header/footer copy mirrors the live site (Header.jsx / Footer.jsx) and the
+   card list is injected at build time by scripts/prerender-routes.mjs from
+   apps/web/src/data/notFound.js + categories.json, so the static 404 and the
+   React NotFoundPage cannot drift apart. */
+@font-face{font-family:'Barlow';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/barlow-400.woff2') format('woff2')}
+@font-face{font-family:'Barlow';font-style:normal;font-weight:600;font-display:swap;src:url('/fonts/barlow-600.woff2') format('woff2')}
+@font-face{font-family:'Barlow';font-style:normal;font-weight:700;font-display:swap;src:url('/fonts/barlow-700.woff2') format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url('/fonts/barlowcondensed-700.woff2') format('woff2')}
+:root{
+  --navy:#0a1624;
+  --ink:#0f1b29;
+  --muted:#5b687b;
+  --line:#dde3ea;
+  --brand:#e95d0c;
+  --paper:#f6f8fa;
+  --navy-muted:#c3cdd9;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Barlow',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+  color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased;
+}
+a{color:inherit}
+svg.i{width:14px;height:14px;display:inline-block;vertical-align:-2px}
+.wrap{width:100%;max-width:1280px;margin:0 auto;padding:0 24px}
 
-      // 只在子路径直接访问时重定向（不是根路径）
-      if (path === base + '/' || path === base) return;
+/* top contact bar + header — same order and wording as the live site */
+.topbar{background:var(--navy);color:rgba(255,255,255,.78);font-size:13px}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;min-height:36px;gap:16px}
+.topbar .left,.topbar .right{display:flex;align-items:center;gap:22px}
+.topbar a{color:#fff;text-decoration:none}
+.topbar svg.i{color:var(--brand);margin-right:7px;flex:none}
+.topbar .left span,.topbar .right span{display:inline-flex;align-items:center}
+header{background:#fff;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:24px}
+.logo{display:inline-flex;align-items:center;text-decoration:none}
+.logo img{height:48px;width:auto;max-width:180px;display:block}
+nav{display:flex;align-items:center;gap:32px}
+nav a{
+  text-decoration:none;font-size:13px;font-weight:600;text-transform:uppercase;
+  letter-spacing:.12em;color:var(--ink);padding:6px 0;border-bottom:2px solid transparent;
+}
+nav a:hover{color:var(--brand);border-bottom-color:var(--brand)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;
+  padding:0 28px;text-decoration:none;font-size:13px;font-weight:600;text-transform:uppercase;
+  letter-spacing:.14em;border:2px solid transparent;transition:background .18s,color .18s,border-color .18s;
+}
+.btn-primary{background:var(--brand);color:#fff}
+.btn-primary:hover{background:#cf4f06}
+.btn-ghost{border-color:rgba(255,255,255,.42);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.1)}
+.btn-quote{background:var(--brand);color:#fff;min-height:44px;padding:0 24px}
 
-      // 去掉 base 前缀，得到真实 SPA 路径
-      var route = path;
-      if (path.indexOf(base) === 0) {
-        route = path.slice(base.length) || '/';
-      }
+/* hero — kept short so the four family cards (and their View range links) fit
+   inside a 1440×900 first screen */
+.hero{position:relative;background:var(--navy);color:#fff;overflow:hidden}
+.hero::before{
+  content:"";position:absolute;inset:0;opacity:.06;
+  background-image:repeating-linear-gradient(-45deg,#fff 0,#fff 1px,transparent 1px,transparent 14px);
+}
+.hero .wrap{position:relative;padding:44px 24px 52px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:center}
+.hero-art{display:flex;justify-content:flex-end}
+.panel{background:#fff;padding:14px 14px 10px;max-width:300px;width:100%;box-shadow:0 24px 60px rgba(0,0,0,.28)}
+.panel img{display:block;width:100%;height:auto;background:#fff}
+.panel .tag{display:block;margin-top:10px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.16em;color:var(--muted)}
+.kicker{display:flex;align-items:center;gap:12px;margin:0;font-size:12px;font-weight:600;
+  text-transform:uppercase;letter-spacing:.3em;color:rgba(255,255,255,.7)}
+.kicker::before{content:"";width:40px;height:3px;background:var(--brand);display:block}
+h1{
+  margin:14px 0 0;font-family:'Barlow Condensed','Barlow',sans-serif;font-weight:700;
+  font-size:clamp(44px,6.4vw,72px);line-height:.92;text-transform:uppercase;letter-spacing:-.01em;
+}
+.lead{max-width:600px;margin:16px 0 0;font-size:17px;line-height:1.55;color:rgba(255,255,255,.72)}
+.actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:26px}
 
-      var qs = '?p=' + encodeURIComponent(route) + (l.search ? '&' + l.search.slice(1) : '') + (l.hash || '');
-      l.replace(base + '/' + qs);
-    })();
-  </script>
+/* product family cards */
+.families{background:#fff;padding:44px 0 56px}
+.families h2{
+  margin:0;font-family:'Barlow Condensed','Barlow',sans-serif;font-weight:700;font-size:28px;
+  text-transform:uppercase;letter-spacing:.01em;
+}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:22px}
+.card{
+  display:flex;flex-direction:column;justify-content:space-between;min-height:176px;
+  border:1px solid var(--line);background:#fff;padding:22px;text-decoration:none;
+  transition:border-color .18s,box-shadow .18s;
+}
+.card:hover{border-color:var(--brand);box-shadow:0 10px 26px rgba(15,27,41,.10)}
+.card .name{
+  font-family:'Barlow Condensed','Barlow',sans-serif;font-weight:700;font-size:20px;
+  text-transform:uppercase;letter-spacing:.02em;
+}
+.card:hover .name{color:var(--brand)}
+.card p{margin:6px 0 0;font-size:14px;line-height:1.5;color:var(--muted)}
+.card .more{margin-top:16px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.16em;color:var(--brand);display:inline-flex;align-items:center;gap:8px}
+.card .more svg.arrow{width:16px;height:16px;transition:transform .18s}
+.card:hover .more svg.arrow{transform:translateX(4px)}
+.morelinks{margin:26px 0 0;font-size:15px;color:var(--muted)}
+.morelinks a{color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-color:var(--brand);text-underline-offset:3px}
+
+/* cta band */
+.band{position:relative;background:var(--navy);color:#fff;overflow:hidden}
+.band::before{
+  content:"";position:absolute;inset:0;opacity:.06;
+  background-image:repeating-linear-gradient(-45deg,#fff 0,#fff 1px,transparent 1px,transparent 14px);
+}
+.band .wrap{position:relative;display:flex;align-items:center;justify-content:space-between;gap:28px;padding:52px 24px;flex-wrap:wrap}
+.band h2{margin:0;font-family:'Barlow Condensed','Barlow',sans-serif;font-weight:700;font-size:clamp(28px,3.4vw,40px);line-height:1;text-transform:uppercase}
+.band p{margin:10px 0 0;max-width:520px;color:rgba(255,255,255,.72);font-size:16px;line-height:1.6}
+
+/* footer — mirrors Footer.jsx so a 404 does not look like another website */
+footer{background:var(--navy);color:var(--navy-muted)}
+.foot-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:40px;
+  max-width:1280px;margin:0 auto;padding:56px 24px;
+}
+footer img.flogo{height:52px;width:auto;max-width:200px;display:block}
+footer .blurb{margin:18px 0 0;max-width:320px;font-size:14px;line-height:1.6;color:rgba(195,205,217,.72)}
+footer h3{margin:0;font-family:'Barlow Condensed','Barlow',sans-serif;font-size:17px;font-weight:600;text-transform:uppercase;letter-spacing:.16em;color:#fff}
+footer .rule{display:block;width:40px;height:3px;background:var(--brand);margin-top:10px}
+footer ul{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-direction:column;gap:11px;font-size:14px}
+footer ul a{color:rgba(195,205,217,.75);text-decoration:none}
+footer ul a:hover{color:var(--brand)}
+footer .contact li{display:flex;gap:10px;color:rgba(195,205,217,.75)}
+footer .contact svg.i{color:var(--brand);flex:none;margin-top:2px}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.1)}
+.foot-bottom .inner{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;
+  max-width:1280px;margin:0 auto;padding:18px 24px;font-size:11px;color:rgba(233,238,244,.62);
+}
+.foot-bottom strong{font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.foot-bottom .sep{color:var(--brand)}
+.foot-bottom .sep-dim{color:rgba(255,255,255,.2)}
+.foot-bottom .mini{display:inline-flex;align-items:center;gap:8px}
+.foot-bottom .mini a{color:rgba(233,238,244,.74)}
+.foot-bottom a{text-decoration:none;text-transform:uppercase;letter-spacing:.14em}
+.foot-bottom a:hover{color:var(--brand)}
+
+@media (max-width:1000px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .hero-grid{grid-template-columns:1fr;gap:32px}
+  .hero-art{display:none}
+  .foot-grid{grid-template-columns:repeat(2,1fr);gap:32px}
+}
+@media (max-width:820px){
+  nav,.topbar .right{display:none}
+  header .wrap{height:64px;gap:12px}
+  .logo img{height:38px;max-width:132px}
+  .btn-quote{min-height:40px;padding:0 14px;font-size:11px;letter-spacing:.08em;white-space:nowrap}
+  .foot-bottom .sep{display:none}
+  .hero .wrap{padding:36px 24px 44px}
+  .lead{font-size:16px}
+}
+@media (max-width:560px){
+  .grid{grid-template-columns:1fr}
+  .topbar .left{gap:14px;font-size:12px}
+  .actions .btn{width:100%}
+  .families{padding:36px 0 44px}
+  .foot-grid{grid-template-columns:1fr;padding:40px 24px}
+}
+</style>
 </head>
 <body>
-  <div id="root"></div>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="left">
+      <span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>info [at] hygoal.com</span>
+      <a href="tel:+8657488060075"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>+86 574 8806 0075</a>
+    </div>
+    <div class="right">
+      <span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg>ISO 9001:2015 Certified</span>
+      <span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>Exporting to 40+ Countries</span>
+    </div>
+  </div>
+</div>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="HYGOAL home">
+      <img src="/images/logoa.svg" alt="HYGOAL — Precision Components" />
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="/">Home</a>
+      <a href="/products/">Products</a>
+      <a href="/about/">Why Choose Us</a>
+      <a href="/catalogue/">Catalogue</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+    <a class="btn btn-quote" href="/contact/">Get a Quote</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="kicker">Error 404</p>
+      <h1>Page not found</h1>
+      <p class="lead">
+        The page you were looking for has moved or no longer exists. Nothing is lost —
+        pick a product family below, or send us the part number and we will quote it
+        within 48 hours.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="/products/">All Products</a>
+        <a class="btn btn-ghost" href="/catalogue/">Catalogue (PDF, 2&nbsp;MB)</a>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="panel">
+        <img src="/images/1698647051683fb62bd92b8dd7ed94e44ded91fdc23be.png" alt="" />
+        <span class="tag">Indexing plungers · 34 series</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="families">
+  <div class="wrap">
+    <h2>Browse by product family</h2>
+    <div class="grid">
+<!--404-cards-->
+    </div>
+    <p class="morelinks">
+      Or go back to the <a href="/">homepage</a>, read <a href="/about/">about HYGOAL</a>,
+      browse <a href="/products/">all 34 series</a> or <a href="/contact/">contact us</a>.
+    </p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div>
+      <h2>Need a custom part or a bulk quotation?</h2>
+      <p>Send us your drawing or part number — our engineers reply with a firm quotation within 48 hours.</p>
+    </div>
+    <a class="btn btn-primary" href="/contact/">Get a Quote</a>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-grid">
+    <div>
+      <img class="flogo" src="/images/logo-b.gif" alt="HYGOAL" />
+      <p class="blurb">
+        A leading factory located in Ningbo, China, specializing in indexing plungers,
+        levelling feet, cam levers and customized industrial components.
+      </p>
+    </div>
+    <div>
+      <h3>Quick Links</h3>
+      <span class="rule"></span>
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/products/">Product</a></li>
+        <li><a href="/about/">Why Choose Us</a></li>
+        <li><a href="/catalogue/">Catalogue</a></li>
+        <li><a href="/contact/">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Products</h3>
+      <span class="rule"></span>
+      <ul>
+        <li><a href="/indexing-plunger/">Indexing Plunger</a></li>
+        <li><a href="/levelling-feet/">Leveling Feet</a></li>
+        <li><a href="/cam-lever/">Cam Lever</a></li>
+        <li><a href="/customized-service/">Customized Service</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Contact</h3>
+      <span class="rule"></span>
+      <ul class="contact">
+        <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Ningbo, Zhejiang, China</li>
+        <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><a href="tel:+8657488060075">+86 574 8806 0075</a></li>
+        <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>info [at] hygoal.com</li>
+        <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Mon–Sat · 8:30–18:00 (GMT+8)</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <div class="inner">
+      <strong>Copyright @ HYGOAL All rights reserved</strong>
+      <span class="sep">|</span>
+      <nav class="mini" aria-label="Footer">
+        <a href="/">Home</a>
+        <span class="sep-dim">|</span>
+        <a href="/products/">Product</a>
+        <span class="sep-dim">|</span>
+        <a href="/about/">Why Choose Us</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
 </body>
 </html>
