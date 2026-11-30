@@ -9,6 +9,7 @@ import PageHero from '@/components/PageHero';
 import CtaBand from '@/components/CtaBand';
 import { CATEGORIES, IMAGES, PRODUCTS, categoryName } from '@/data/site';
 import { getProductDetail } from '@/data/productDetails';
+import { OG_STATIC } from '@/data/og';
 
 const ALL = 'all';
 
@@ -58,7 +59,7 @@ export default function ProductsPage() {
 			<Seo
 				title="Products | Indexing Plungers, Leveling Feet, Cam Levers — HYGOAL"
 				description="Browse HYGOAL standard machine elements: indexing plungers, leveling feet, cam levers and customized CNC machining service. 48-hour quotation, export worldwide."
-				image="/images/1698647051683fb62bd92b8dd7ed94e44ded91fdc23be.png"
+				image={OG_STATIC.products}
 				siteName="HYGOAL"
 			/>
 

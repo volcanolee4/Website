@@ -7,6 +7,7 @@ import Reveal from '@/components/Reveal';
 import PageHero from '@/components/PageHero';
 import CtaBand from '@/components/CtaBand';
 import { CATEGORIES, PRODUCTS, categoryName } from '@/data/site';
+import { ogCategory } from '@/data/og';
 
 const modelSortKey = (id) => {
 	const [num, ...rest] = id.split('-');
@@ -47,7 +48,7 @@ export default function CategoryPage({ categorySlug }) {
 			<Seo
 				title={title}
 				description={description}
-				image={category.image}
+				image={ogCategory(category.slug)}
 				url={canonical}
 				siteName="HYGOAL"
 			/>

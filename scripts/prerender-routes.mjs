@@ -15,6 +15,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { OG_STATIC, ogCategory, ogProduct, OG_WIDTH, OG_HEIGHT } from '../apps/web/src/data/og.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const distDir = join(root, 'dist', 'apps', 'web');
@@ -45,6 +46,14 @@ const siteContent = JSON.parse(
  * Only the homepage gets it: PageHero on every other route has no image.
  */
 const HOME_HERO_IMAGE = siteContent?.images?.banner1 || '';
+
+const COMPANY = siteContent.company || {};
+const CONTACT_PHONE = COMPANY.phone || '+86 574 8806 0075';
+const CONTACT_ADDRESS = COMPANY.address || 'Ningbo, Zhejiang, China';
+const CONTACT_HOURS = COMPANY.hours || 'Mon-Sat, 8:30-18:00 (GMT+8)';
+// Never write the full mailbox in plain text: the site keeps it split
+// (emailUser + emailDomain) so scrapers cannot regex it out of the HTML.
+const CONTACT_EMAIL = `${COMPANY.emailUser || 'info'} [at] ${COMPANY.emailDomain || 'hygoal.com'}`;
 
 const detailsById = new Map(productDetails.map((d) => [d.id, d]));
 const categoryNames = new Map(categories.map((c) => [c.slug, c.name]));
@@ -134,6 +143,7 @@ function absoluteImage(pathOrUrl) {
 const routes = [
 	{
 		path: '/',
+		image: OG_STATIC.home,
 		title: 'HYGOAL | Indexing Plunger, Leveling Feet & Cam Lever Manufacturer',
 		description: DEFAULT_DESC,
 		bodyHtml: `
@@ -155,6 +165,7 @@ const routes = [
 	},
 	{
 		path: '/about',
+		image: OG_STATIC.about,
 		title: 'Why Choose HYGOAL | Precision Components Manufacturer in Ningbo, China',
 		description:
 			'Why choose HYGOAL — precision craftsmanship, cost-effective factory pricing, and customized industrial components from Ningbo, China.',
@@ -168,6 +179,7 @@ const routes = [
 	},
 	{
 		path: '/products',
+		image: OG_STATIC.products,
 		title: 'Products | Indexing Plungers, Leveling Feet, Cam Levers — HYGOAL',
 		description:
 			'Browse HYGOAL standard machine components: indexing plungers, leveling feet, cam levers and related industrial accessories.',
@@ -186,6 +198,7 @@ const routes = [
 	},
 	{
 		path: '/contact',
+		image: OG_STATIC.contact,
 		title: 'Contact HYGOAL | Request a Quotation Within 48 Hours',
 		description:
 			'Contact HYGOAL Precision Components in Ningbo for quotations on indexing plungers, leveling feet, cam levers and custom CNC parts.',
@@ -194,12 +207,16 @@ const routes = [
 				<h1>Contact HYGOAL</h1>
 				<p>Quotations for indexing plungers, leveling feet, cam levers and custom CNC parts — engineers reply within 48 hours, Monday to Saturday.</p>
 				<p>Tell us the part number, drawing or quantity you need and we will quote to your destination port.</p>
-				<p><a href="/products/">View products</a></p>
+				<p>Telephone: <a href="tel:${CONTACT_PHONE.replace(/[^+\d]/g, '')}">${escapeHtml(CONTACT_PHONE)}</a><br />
+				Email: ${escapeHtml(CONTACT_EMAIL)}<br />
+				Address: HYGOAL Precision Components, ${escapeHtml(CONTACT_ADDRESS)}<br />
+				Office hours: ${escapeHtml(CONTACT_HOURS)}</p>
+				<p><a href="/products/">View products</a> · <a href="/catalogue/">Catalogue (PDF)</a></p>
 			</main>`,
 	},
 	{
 		path: '/catalogue',
-		image: '/images/catalogue-cover.jpg',
+		image: OG_STATIC.catalogue,
 		title: 'Product Catalogue 2026 (PDF) | HYGOAL',
 		description:
 			'Download the HYGOAL product catalogue (PDF): 34 series of indexing plungers, leveling mounts and cam levers with full size tables in metric and inch.',
@@ -231,6 +248,7 @@ const routes = [
 			.join('\n');
 		return {
 			path: `/${c.slug}`,
+			image: ogCategory(c.slug),
 			title: c.seoTitle || `${c.name} Manufacturer | HYGOAL`,
 			description,
 			category: c,
@@ -253,6 +271,7 @@ const routes = [
 		const categoryName = categoryNames.get(p.category) || p.category;
 		return {
 			path: `/products/${p.id}`,
+			image: ogProduct(p.id),
 			title: `${p.name} — HYGOAL`,
 			description,
 			product: p,
@@ -324,6 +343,9 @@ ${heroPreload}		<link rel="canonical" data-react-helmet="true" href="${canonical
 		<meta property="og:title" data-react-helmet="true" content="${title}" />
 		<meta property="og:description" data-react-helmet="true" content="${description}" />
 		<meta property="og:image" data-react-helmet="true" content="${escapeHtml(image)}" />
+		<meta property="og:image:width" data-react-helmet="true" content="${OG_WIDTH}" />
+		<meta property="og:image:height" data-react-helmet="true" content="${OG_HEIGHT}" />
+		<meta property="og:image:type" data-react-helmet="true" content="image/jpeg" />
 		<meta name="twitter:card" data-react-helmet="true" content="summary_large_image" />
 		<meta name="twitter:title" data-react-helmet="true" content="${title}" />
 		<meta name="twitter:description" data-react-helmet="true" content="${description}" />

@@ -1,5 +1,6 @@
 import React from 'react';
 import { Helmet } from 'react-helmet';
+import { OG_WIDTH, OG_HEIGHT } from '@/data/og';
 
 // Social + canonical tags only. The page's own <Helmet> must keep a literal
 // <title> and <meta name="description"> so the raw HTML stays crawlable.
@@ -49,6 +50,9 @@ const Seo = ({ title, description, image, url, siteName, type = 'website' }) => 
 			{title && <meta property="og:title" content={title} />}
 			{description && <meta property="og:description" content={description} />}
 			{image && <meta property="og:image" content={toAbsolute(image)} />}
+			{image && <meta property="og:image:width" content={String(OG_WIDTH)} />}
+			{image && <meta property="og:image:height" content={String(OG_HEIGHT)} />}
+			{image && <meta property="og:image:type" content="image/jpeg" />}
 			<meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
 			{title && <meta name="twitter:title" content={title} />}
 			{description && <meta name="twitter:description" content={description} />}

@@ -8,6 +8,7 @@ import Seo from '@/components/Seo';
 import HeroCarousel from '@/components/HeroCarousel';
 import CtaBand from '@/components/CtaBand';
 import { CATEGORIES, IMAGES, MATERIALS, COMPANY_INTRO, FEATURES } from '@/data/site';
+import { OG_STATIC } from '@/data/og';
 
 const STATS = [
 	{ value: 15, suffix: '+', label: 'Years of Manufacturing' },
@@ -29,7 +30,7 @@ export default function HomePage() {
 			<Seo
 				title="HYGOAL | Indexing Plunger, Leveling Feet & Cam Lever Manufacturer"
 				description="HYGOAL manufactures indexing plungers, leveling feet, cam levers and custom CNC parts in Ningbo, China — factory-direct, exported to 40+ countries."
-				image="/images/1698647051683fb62bd92b8dd7ed94e44ded91fdc23be.png"
+				image={OG_STATIC.home}
 				siteName="HYGOAL"
 			/>
 

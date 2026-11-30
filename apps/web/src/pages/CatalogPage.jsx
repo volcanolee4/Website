@@ -7,6 +7,7 @@ import PageHero from '@/components/PageHero';
 import Reveal from '@/components/Reveal';
 import CtaBand from '@/components/CtaBand';
 import { CATEGORIES, PRODUCTS, COMPANY } from '@/data/site';
+import { OG_STATIC } from '@/data/og';
 
 /**
  * Catalogue landing page.
@@ -37,7 +38,7 @@ export default function CatalogPage() {
 				<meta name="description" content={DESCRIPTION} />
 			</Helmet>
 
-			<Seo title={TITLE} description={DESCRIPTION} image={COVER} siteName="HYGOAL" />
+			<Seo title={TITLE} description={DESCRIPTION} image={OG_STATIC.catalogue} siteName="HYGOAL" />
 
 			<PageHero
 				kicker="Catalogue"

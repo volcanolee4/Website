@@ -7,6 +7,7 @@ import PageHero from '@/components/PageHero';
 import CtaBand from '@/components/CtaBand';
 import { PRODUCTS, categoryName } from '@/data/site';
 import { getProductDetail } from '@/data/productDetails';
+import { ogProduct } from '@/data/og';
 
 // Mirrors scripts/prerender-routes.mjs so the hydrated meta description equals
 // the prerendered one (whole sentences only, 120-160 chars, no ellipsis cut).
@@ -143,7 +144,7 @@ export default function ProductDetailPage() {
 			<Seo
 				title={`${product.name} — HYGOAL`}
 				description={metaDescription}
-				image={productImage}
+				image={ogProduct(product.id)}
 				url={productUrl}
 				type="product"
 				siteName="HYGOAL"

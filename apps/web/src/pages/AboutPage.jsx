@@ -6,6 +6,7 @@ import Reveal from '@/components/Reveal';
 import PageHero from '@/components/PageHero';
 import CtaBand from '@/components/CtaBand';
 import { IMAGES, WHY_CHOOSE } from '@/data/site';
+import { OG_STATIC } from '@/data/og';
 
 export default function AboutPage() {
 	return (
@@ -21,7 +22,7 @@ export default function AboutPage() {
 			<Seo
 				title="Why Choose HYGOAL | Precision Components Manufacturer in Ningbo, China"
 				description="Why choose HYGOAL — precision craftsmanship, cutting-edge technology, cost-effective solutions, experienced experts, seamless customization and global reach from Ningbo, China."
-				image="/images/1698647051683fb62bd92b8dd7ed94e44ded91fdc23be.png"
+				image={OG_STATIC.about}
 				siteName="HYGOAL"
 			/>
 
