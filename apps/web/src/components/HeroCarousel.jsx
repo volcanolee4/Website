@@ -9,25 +9,25 @@ const SLIDES = [
 		image: IMAGES.banner1,
 		alt: 'HYGOAL industrial components banner',
 		kicker: 'Precision Machine Components',
-		titleA: 'Engineered to Hold.',
-		titleB: 'Built to Last.',
-		text: 'Indexing plungers, levelling feet and cam levers manufactured to DIN / GN standards and shipped worldwide.',
+		titleA: 'Indexing Plungers,',
+		titleB: 'Leveling Feet & Cam Levers',
+		text: 'Engineered to hold, built to last — manufactured to DIN / GN standards in Ningbo, China and shipped worldwide.',
 	},
 	{
 		image: IMAGES.banner2,
 		alt: 'HYGOAL standard parts banner',
 		kicker: 'Standard Parts In Stock',
-		titleA: 'Standard Parts,',
-		titleB: 'Ready for Export.',
-		text: 'Stainless and carbon-steel standard elements with competitive factory-direct pricing and full export documentation.',
+		titleA: 'Indexing Plungers &',
+		titleB: 'Leveling Feet in Stock',
+		text: 'Standard parts, ready for export — stainless and carbon-steel elements with competitive factory-direct pricing and full export documentation.',
 	},
 	{
 		image: IMAGES.banner3,
 		alt: 'HYGOAL customized service banner',
 		kicker: 'OEM / ODM Customized Service',
-		titleA: 'Custom Machining',
-		titleB: 'From Your Drawing.',
-		text: 'CNC turning, milling and surface treatment under one roof — tailored solutions to your specific requirements.',
+		titleA: 'Custom Cam Levers &',
+		titleB: 'Machined Parts',
+		text: 'From your drawing — CNC turning, milling and surface treatment under one roof, tailored solutions to your specific requirements.',
 	},
 ];
 
@@ -106,7 +106,7 @@ export default function HeroCarousel() {
 					</motion.p>
 					<motion.h1
 						variants={item}
-						className="mt-5 font-display text-6xl font-extrabold uppercase leading-[0.95] tracking-tight text-white md:text-7xl lg:text-8xl"
+						className="mt-5 font-display text-5xl font-extrabold uppercase leading-[0.95] tracking-tight text-white md:text-6xl lg:text-7xl"
 					>
 						{slide.titleA}
 						<span className="block text-brand">{slide.titleB}</span>

@@ -7,6 +7,7 @@ import Reveal from '@/components/Reveal';
 import PageHero from '@/components/PageHero';
 import CtaBand from '@/components/CtaBand';
 import { CATEGORIES, PRODUCTS, categoryName } from '@/data/site';
+import { MATCH_LINE } from '@/data/copy';
 import { categoryMetaDescription } from '@/data/description';
 import { ogCategory } from '@/data/og';
 import NotFoundPage from '@/pages/NotFoundPage';
@@ -101,6 +102,8 @@ export default function CategoryPage({ categorySlug }) {
 							</Link>
 						))}
 					</div>
+
+					<p className="mt-6 text-center text-sm leading-relaxed text-muted-foreground">{MATCH_LINE}</p>
 
 					{products.length > 0 ? (
 						<div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">

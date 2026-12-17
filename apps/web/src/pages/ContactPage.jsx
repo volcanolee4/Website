@@ -8,6 +8,7 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { COMPANY, IMAGES } from '@/data/site';
+import { DRAWING_LINE, MATCH_LINE } from '@/data/copy';
 import { OG_STATIC } from '@/data/og';
 
 const INFO = [
@@ -61,7 +62,7 @@ export default function ContactPage() {
 			<PageHero
 				kicker="Contact Us"
 				title="Get a Firm Quotation"
-				description="Tell us the part number, drawing or quantity you need — our engineers reply within 48 hours, Monday to Saturday."
+				description={`Tell us the part number, drawing or quantity you need — our engineers reply within 48 hours, Monday to Saturday. ${MATCH_LINE}`}
 			/>
 
 			<section className="bg-white py-16 md:py-24">
@@ -109,6 +110,7 @@ export default function ContactPage() {
 							<p className="mt-2 text-sm text-muted-foreground">
 								Fields marked * are required. Your inquiry opens in your email client, addressed to {COMPANY.email}.
 							</p>
+							<p className="mt-1 text-sm text-muted-foreground">{DRAWING_LINE}</p>
 
 							<div className="mt-8 grid gap-6 sm:grid-cols-2">
 								<div className="grid gap-2">

@@ -23,6 +23,7 @@ import {
 	summaryExtra,
 } from '../apps/web/src/data/description.js';
 import { NOT_FOUND_CARDS, NOT_FOUND_COPY } from '../apps/web/src/data/notFound.js';
+import { DRAWING_LINE, MATCH_LINE } from '../apps/web/src/data/copy.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const distDir = join(root, 'dist', 'apps', 'web');
@@ -62,6 +63,15 @@ const CONTACT_HOURS = COMPANY.hours || 'Mon-Sat, 8:30-18:00 (GMT+8)';
 // (emailUser + emailDomain) so scrapers cannot regex it out of the HTML.
 const CONTACT_EMAIL = `${COMPANY.emailUser || 'info'} [at] ${COMPANY.emailDomain || 'hygoal.com'}`;
 
+const dimensionUnits = JSON.parse(
+	readFileSync(join(root, 'apps', 'web', 'src', 'content', 'dimensionUnits.json'), 'utf8'),
+);
+const UNIT_INCH = new Set(dimensionUnits.inch || []);
+const UNIT_MM = new Set(dimensionUnits.mm || []);
+const UNIT_MIXED = dimensionUnits.mixed || {};
+const UNIT_NONE = new Set(dimensionUnits.none || []);
+const THREAD_NOTE = dimensionUnits.threadNote || {};
+
 const detailsById = new Map(productDetails.map((d) => [d.id, d]));
 const categoryNames = new Map(categories.map((c) => [c.slug, c.name]));
 
@@ -84,6 +94,78 @@ function absoluteImage(pathOrUrl) {
 	return SITE_URL + (pathOrUrl.startsWith('/') ? pathOrUrl : `/${pathOrUrl}`);
 }
 
+/** Unit caption for a series. Units come from dimensionUnits.json only — never inferred from cells. */
+function dimensionCaption(id) {
+	const note = THREAD_NOTE[id];
+	const withNote = (base) => (note ? `${base}; ${note}` : base);
+	if (UNIT_INCH.has(id)) return withNote('Dimensions in inch');
+	if (UNIT_MM.has(id)) return withNote('Dimensions in mm');
+	if (UNIT_MIXED[id]) return UNIT_MIXED[id];
+	if (UNIT_NONE.has(id)) return '';
+	return 'Column codes correspond to the drawing below.';
+}
+
+function cellText(cell) {
+	if (cell == null) return '';
+	if (typeof cell === 'string') return cell;
+	return cell.text == null ? '' : String(cell.text);
+}
+
+/** Normalise the load column label (data has LBF / lbf / lbs). */
+function normaliseHeaderLabel(text) {
+	return String(text).replace(/Load \((?:LBF|lbf|lbs|Lbs|lbs\.)\)/, 'Load (lbf)');
+}
+
+function renderSpecTable(detail) {
+	const t = detail?.table;
+	if (!t || !Array.isArray(t.headers) || !Array.isArray(t.rows)) return '';
+	const caption = dimensionCaption(detail.id);
+	const head = t.headers
+		.map((h) => {
+			if (h == null) return '';
+			const text = escapeHtml(normaliseHeaderLabel(cellText(h)));
+			const colspan = typeof h === 'object' && h.colspan > 1 ? ` colspan="${h.colspan}"` : '';
+			const rowspan = typeof h === 'object' && h.rowspan > 1 ? ` rowspan="${h.rowspan}"` : '';
+			return `<th${colspan}${rowspan}>${text}</th>`;
+		})
+		.join('');
+	const body = t.rows
+		.map((row) => {
+			const cells = row
+				.map((c) => {
+					if (c === null || c === undefined) return '';
+					const text = escapeHtml(cellText(c));
+					const colspan = typeof c === 'object' && c.colspan > 1 ? ` colspan="${c.colspan}"` : '';
+					const rowspan = typeof c === 'object' && c.rowspan > 1 ? ` rowspan="${c.rowspan}"` : '';
+					return `<td${colspan}${rowspan}>${text}</td>`;
+				})
+				.join('');
+			return `<tr>${cells}</tr>`;
+		})
+		.join('');
+	const captionHtml = caption ? `<caption>${escapeHtml(caption)}</caption>` : '';
+	return `<table>${captionHtml}<thead><tr>${head}</tr></thead><tbody>${body}</tbody></table>`;
+}
+
+function renderNotes(detail) {
+	const notes = detail?.notes || {};
+	const items = [...(notes.left || []), ...(notes.right || [])].filter(Boolean);
+	if (!items.length) return '';
+	return `<ul>${items.map((n) => `<li>${escapeHtml(n)}</li>`).join('')}</ul>`;
+}
+
+function renderFigures(product, detail, altBase) {
+	const gallery = (detail?.gallery || []).filter(Boolean);
+	if (!gallery.length) return '';
+	const figures = gallery
+		.map((src, i) => {
+			const alt = i === 0 ? altBase : `${altBase} dimension drawing`;
+			return `<img src="${escapeHtml(src)}" alt="${escapeHtml(alt)}" />`;
+		})
+		.join('\n					');
+	return `<figure>${figures}</figure>`;
+}
+
 const routes = [
 	{
 		path: '/',
@@ -92,7 +174,7 @@ const routes = [
 		description: DEFAULT_DESC,
 		bodyHtml: `
 			<main>
-				<h1>Precision Machine Components from Ningbo, China</h1>
+				<h1>Indexing Plungers, Leveling Feet &amp; Cam Levers</h1>
 				<p>${escapeHtml(DEFAULT_DESC)}</p>
 				<p>Indexing plungers, leveling feet, cam levers and custom CNC-machined parts, manufactured in-house since 2009 and exported to 40+ countries.</p>
 				<ul>
@@ -151,6 +233,7 @@ const routes = [
 				<h1>Contact HYGOAL</h1>
 				<p>Quotations for indexing plungers, leveling feet, cam levers and custom CNC parts — engineers reply within 48 hours, Monday to Saturday.</p>
 				<p>Tell us the part number, drawing or quantity you need and we will quote to your destination port.</p>
+				<p>${escapeHtml(MATCH_LINE)} ${escapeHtml(DRAWING_LINE)}</p>
 				<p>Telephone: <a href="tel:${CONTACT_PHONE.replace(/[^+\d]/g, '')}">${escapeHtml(CONTACT_PHONE)}</a><br />
 				Email: ${escapeHtml(CONTACT_EMAIL)}<br />
 				Address: HYGOAL Precision Components, ${escapeHtml(CONTACT_ADDRESS)}<br />
@@ -198,6 +281,7 @@ const routes = [
 			<main>
 				<h1>${escapeHtml(h1)}</h1>
 				<p>${escapeHtml(c.heroDescription || c.blurb || description)}</p>
+				<p>${escapeHtml(MATCH_LINE)}</p>
 				<ul>
 					${list}
 				</ul>
@@ -206,26 +290,33 @@ const routes = [
 		};
 	}),
 	...products.map((p) => {
-		const description = productMetaDescription(p, detailsById.get(p.id));
-		const detail = detailsById.get(p.id);
-		const extra = summaryExtra(detail, p.spec);
-		const categoryName = categoryNames.get(p.category) || p.category;
-		return {
-			path: `/products/${p.id}`,
-			image: ogProduct(p.id),
-			title: `${p.name} — HYGOAL`,
-			description,
-			product: p,
-			bodyHtml: `
-			<main>
-				<article>
-					<h1>${escapeHtml(p.name)}</h1>
-					<p>${escapeHtml(cleanText(p.spec || ''))}${extra ? `. ${escapeHtml(extra)}` : ''}.</p>
-					<p>Category: <a href="/${escapeHtml(p.category)}/">${escapeHtml(categoryName)}</a> · SKU: ${escapeHtml(p.id)}</p>
-					<p><a href="/catalogue/">Catalogue (PDF)</a> · <a href="/products/">All products</a> · <a href="/contact/">Request a quotation</a></p>
-				</article>
-			</main>`,
-		};
+	const description = productMetaDescription(p, detailsById.get(p.id));
+	const detail = detailsById.get(p.id);
+	const extra = summaryExtra(detail, p.spec);
+	const categoryName = categoryNames.get(p.category) || p.category;
+	const tableHtml = renderSpecTable(detail);
+	const notesHtml = renderNotes(detail);
+	const figuresHtml = renderFigures(p, detail, p.name);
+	return {
+		path: `/products/${p.id}`,
+		image: ogProduct(p.id),
+		title: `${p.name} — HYGOAL`,
+		description,
+		product: p,
+		bodyHtml: `
+		<main>
+			<article>
+				<h1>${escapeHtml(p.name)}</h1>
+				<p>${escapeHtml(cleanText(p.spec || ''))}${extra ? `. ${escapeHtml(extra)}` : ''}.</p>
+				<p>Category: <a href="/${escapeHtml(p.category)}/">${escapeHtml(categoryName)}</a> · SKU: ${escapeHtml(p.id)}</p>
+				${tableHtml}
+				${notesHtml}
+				${figuresHtml}
+				<p>${escapeHtml(MATCH_LINE)} ${escapeHtml(DRAWING_LINE)}</p>
+				<p><a href="/catalogue/">Catalogue (PDF)</a> · <a href="/products/">All products</a> · <a href="/contact/">Request a quotation</a></p>
+			</article>
+		</main>`,
+	};
 	}),
 ];
 
@@ -370,11 +461,14 @@ ${heroPreload}		<link rel="canonical" data-react-helmet="true" href="${canonical
 function injectBody(html, route) {
 	const inner = (route.bodyHtml || '').trim();
 	if (!inner) return html;
-	const wrapped = `<div id="seo-prerender" hidden>\n${inner}\n\t\t</div>`;
-	if (/<div id="root">[\s\S]*?<\/div>\s*<script/i.test(html)) {
-		return html.replace(/<div id="root">[\s\S]*?<\/div>(\s*<script)/i, `<div id="root">\n${wrapped}\n\t\t</div>$1`);
+	// Drop a block left by an earlier prerender run so re-running prerender on an
+	// already-prerendered dist cannot keep the previous #root content.
+	html = html.replace(/\s*<div id="seo-prerender" hidden>[\s\S]*?<\/div>/i, '');
+	const wrapped = `<div id="seo-prerender" hidden>\n${inner}\n		</div>`;
+	if (/<div id="root"><\/div>/i.test(html)) {
+		return html.replace(/<div id="root"><\/div>/i, `<div id="root">\n			${wrapped}\n		</div>`);
 	}
-	return html.replace(/<div id="root"><\/div>/i, `<div id="root">\n\t\t\t${wrapped}\n\t\t</div>`);
+	return html.replace(/<div id="root">[\s\S]*?<\/div>/i, `<div id="root">\n${wrapped}\n		</div>`);
 }
 
 function destFor(routePath) {

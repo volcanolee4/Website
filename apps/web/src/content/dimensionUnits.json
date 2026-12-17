@@ -1,0 +1,13 @@
+{
+	"_comment": "Dimension units per series, verified against the size tables and drawings. Single source: website prerender and the catalogue PDF generator must both use this file (do not infer units from table content).",
+	"inch": ["1100", "1200", "1300", "1400", "2200", "2400", "6400-a", "6400-b", "9000", "9100", "9200", "9300", "9400", "9500"],
+	"mm": ["1500", "1700", "2100", "2300", "2500", "2600", "2700", "6300", "7100-a", "7100-b", "7200", "7300", "7500-st", "7500-ss", "7600-a", "7600-b", "8700", "8800"],
+	"mixed": {
+		"1600": "Stud thread in inch (1/2-13); D and drawing dimensions in mm; load ratings in lbf."
+	},
+	"none": ["custom"],
+	"threadNote": {
+		"1200": "d2 thread sizes are metric",
+		"1400": "d2 thread sizes are metric"
+	}
+}

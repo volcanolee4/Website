@@ -6,6 +6,7 @@ import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import PageHero from '@/components/PageHero';
 import CtaBand from '@/components/CtaBand';
 import { PRODUCTS, categoryName } from '@/data/site';
+import { DRAWING_LINE, MATCH_LINE } from '@/data/copy';
 import { getProductDetail } from '@/data/productDetails';
 import { productMetaDescription } from '@/data/description';
 import { ogProduct } from '@/data/og';
@@ -308,6 +309,14 @@ export default function ProductDetailPage() {
 							)}
 						</div>
 					</div>
+				</div>
+			</section>
+
+			<section className="bg-white pb-16">
+				<div className="mx-auto max-w-7xl px-6">
+					<p className="border-l-4 border-brand bg-secondary/70 p-5 text-sm leading-relaxed text-muted-foreground">
+						{MATCH_LINE} {DRAWING_LINE}
+					</p>
 				</div>
 			</section>
 
